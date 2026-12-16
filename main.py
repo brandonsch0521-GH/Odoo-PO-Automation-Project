@@ -188,10 +188,12 @@ def parse_po_data(text):
     )
 
     date_match = re.search(
-        r"Order Date:\s*Expected Arrival:\s*"
-        r"(\d{2}/\d{2}/\d{4})\s+"
-        r"(\d{2}/\d{2}/\d{4})",
-        text
+        r"Order Date:[ \t]*Expected Arrival:[ \t]*\n"
+        r"(?:[^\n]*?[ \t]+)?"
+        r"(\d{2}/\d{2}/\d{4})[ \t]+"
+        r"(\d{2}/\d{2}/\d{4})[ \t]*$",
+        text,
+        re.MULTILINE
     )
 
     total_match = re.search(
@@ -206,8 +208,8 @@ def parse_po_data(text):
         r"Units[ \t]+"
         r"([\d,]+\.\d{2})[ \t]+"
         r"(\d+(?:\.\d+)?)%[ \t]+"
-        r"(?:(?:0% NA|0\.00% NA)[ \t]+)?"
-        r"RM[ \t]+([\d,]+\.\d{2})$"
+        r"(?:0(?:\.0+)?%(?:[ \t]+NA)?[ \t]+)?"
+        r"RM[ \t]+([\d,]+\.\d{2})[ \t]*$"
     )
 
     product_matches = re.findall(
@@ -216,6 +218,13 @@ def parse_po_data(text):
         re.MULTILINE
     )
 
+    print("\n--- PARSER DEBUGGING ---")
+
+    print("PO number:", po_match)
+    print("Vendor:", vendor_match)
+    print("Dates:", date_match)
+    print("Total amount:", total_match)
+    print("Product matches:", product_matches)
     if not all([
         po_match,
         vendor_match,
