@@ -47,25 +47,21 @@ def authenticate_gmail():
 
 
 # STEP 3: Obtain authenticated credentials
-credentials = authenticate_gmail()
+if __name__ == "__main__":
 
+    credentials = authenticate_gmail()
 
-# STEP 4: Establish Gmail API connection
-service = build(
-    "gmail",
-    "v1",
-    credentials=credentials
-)
+    service = build(
+        "gmail",
+        "v1",
+        credentials=credentials
+    )
 
+    profile = service.users().getProfile(
+        userId="me"
+    ).execute()
 
-# STEP 5: Retrieve Gmail profile
-profile = service.users().getProfile(
-    userId="me"
-).execute()
+    print("\n--- GMAIL PROFILE ---")
+    print(json.dumps(profile, indent=4))
 
-
-# STEP 6: Display API response
-print("\n--- GMAIL PROFILE ---")
-print(json.dumps(profile, indent=4))
-
-print("\nSUCCESS: Gmail API connection established!")
+    print("\nSUCCESS: Gmail API connection established!")
