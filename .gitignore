@@ -8,6 +8,7 @@ client_secret*.json
 
 # Python virtual environment
 .venv/
+.venv_backup/
 
 # Python cache
 __pycache__/
