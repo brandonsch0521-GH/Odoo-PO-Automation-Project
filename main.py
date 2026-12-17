@@ -13,7 +13,9 @@ from datetime import datetime
 from googleapiclient.discovery import build
 
 from test_gmail_connection import authenticate_gmail
-
+""" 
+The main file to run and everything is integrated.
+"""
 
 # ==========================================
 # CONFIGURATION
