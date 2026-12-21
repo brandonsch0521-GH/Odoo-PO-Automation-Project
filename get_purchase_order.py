@@ -3,9 +3,11 @@ import requests
 import json
 from getpass import getpass
 
+# connection details, connection setup
 url = "https://edu-testing-brandon.odoo.com"
 api_key = getpass("Enter your Odoo API key: ")
 
+# authentication, to prove to Odoo our identity
 headers = {
     "Authorization": f"bearer {api_key}",
     "Content-Type": "application/json"
@@ -31,6 +33,7 @@ def call_odoo(model, method, payload):
 
 
 # Request 1: Retrieve purchase order
+# what are we requesting for?
 po_payload = {
     "domain": [
         ["name", "=", "P00003"],
@@ -68,6 +71,7 @@ print(json.dumps(purchase_order, indent=4))
 
 
 # Request 2: Retrieve purchase order lines
+
 line_payload = {
     "domain": [
         ["order_id", "=", purchase_order["id"]]

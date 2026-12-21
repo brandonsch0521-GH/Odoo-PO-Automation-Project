@@ -7,16 +7,16 @@ from getpass import getpass
 url = "https://edu-testing-brandon.odoo.com"
 api_key = getpass("Enter your Odoo API key: ")
 
-# Step 2: Authentication headers
+# Step 2: Authentication headers (To tell the API who you are, when trying to access Odoo)
 headers = {
     "Authorization": f"bearer {api_key}",
     "Content-Type": "application/json",
 }
 
-# Step 3: API endpoint
+# Step 3: API endpoint (which model and method to access?)
 endpoint = f"{url}/json/2/purchase.order/search_read"
 
-# Step 4: Request payload
+# Step 4: Request payload (example of payload information)
 payload = {
     "domain": [
         ["name", "=", "P00003"],

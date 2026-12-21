@@ -68,6 +68,7 @@ def inspect_parts(part):
 
 
 # STEP 4: Retrieve matching emails
+# this part is to read the matching emais
 for item in messages:
 
     message = service.users().messages().get(
